@@ -36,6 +36,40 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000/`. To test a language override, use `http://localhost:8000/?lang=kk`, `?lang=ru`, or `?lang=en`. Stop the local server with Ctrl+C.
 
+## Automated verification
+
+The dependency-free static checks run with Node.js. The browser checks additionally require Playwright and its Chromium browser; Playwright is optional and is not part of the site runtime.
+
+```sh
+# Terminal 1: serve the project
+python3 -m http.server 8765 --bind 127.0.0.1
+
+# Terminal 2: from the project directory
+node tests/verify-portfolio.mjs
+```
+
+If Playwright is not already installed, install it locally without adding it to the project manifest, then install Chromium:
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node tests/verify-portfolio.mjs
+```
+
+To run only the dependency-free checks:
+
+```sh
+node tests/verify-portfolio.mjs --static-only
+```
+
+To preserve terminal output as a test-evidence file on macOS/Linux:
+
+```sh
+node tests/verify-portfolio.mjs 2>&1 | tee task-06-test-output.txt
+```
+
+The automated checks do not verify live InfinityFree HTTPS/TLS, actual deployment configuration, cross-browser visual quality, or peer user testing. Complete those checks separately and record their real results.
+
 ## InfinityFree static deployment
 
 1. Keep the required filenames and `css/` and `js/` folders unchanged.
